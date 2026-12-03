@@ -603,8 +603,11 @@ func Provider() tfbridge.ProviderInfo {
 				},
 			},
 			"ovh_vps": {
-				Tok:       ovhResource(vpsMod, "Vps"),
-				ComputeID: delegateID("display_name"),
+				Tok: ovhResource(vpsMod, "Vps"),
+				// The Pulumi ID is the OVH service name, which is also the Terraform id and the
+				// import ID. ComputeID looks the key up in the Pulumi (camelCase) state, so the
+				// Terraform name "service_name" would never be found.
+				ComputeID: delegateID("serviceName"),
 			},
 		},
 		DataSources: map[string]*tfbridge.DataSourceInfo{
