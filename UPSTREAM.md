@@ -7,3 +7,4 @@ only source of upstream PRs; `local` merges them; tags `v<base>-local<NN>` are c
 
 | Change | Source | Upstream status |
 |---|---|---|
+| ovh_vps ComputeID uses serviceName (refresh no longer drops an imported VPS) | `eejd/go-pulumi-ovh` `topic/vps-compute-id` @ eb04a5d5 (own work; fixes ovh/pulumi-ovh#306 and the refresh symptom of #414) | Not proposed upstream yet; soaking in the Hive IaC spike |
